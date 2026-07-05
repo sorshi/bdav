@@ -1,0 +1,61 @@
+# 第三者の著作物 — 公開リポジトリに含めない (NOTICE.md 参照)
+*.exe
+*.jar
+*.pdf
+vcredist*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.com.apple.timemachine.donotpresent
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# venv
+.venv
+venv/
+ENV/
+env/
+
+# test/coverage
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# type / lint caches
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+pyrightconfig.json
+
+# project workdirs
+work/
+out/
+

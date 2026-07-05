@@ -1,0 +1,198 @@
+# bdav: チャンネル定義 (デフォルト)
+#
+# ARIB STD-B10 / 受信機のリモコン番号 (3桁) に基づく日本の放送局マップ。
+# このファイルは bdav パッケージに同梱されています。
+#
+# ユーザー独自の追加・上書きは下記いずれかで:
+#   - ~/.config/bdav/channels.toml         (ユーザ全体)
+#   - bdav plan --channel-map FILE.toml    (案件ごと)
+#
+# 後から読まれたファイルが先のエントリを上書きします。
+# 'name' は正規化 (大文字化・"ー"→"-"等) して比較されるので、
+# "AT-X" "at-x" "ＡＴ−Ｘ" 等の表記揺れは同一視されます。
+#
+# === ARIB の識別子について (重要) ===
+#
+# ARIB STD-B10 では、放送リソースの全国一意識別子は
+#   (network_id, transport_stream_id, service_id) の三つ組 (triplet)
+# です。service_id だけだと NHK 等が地域横断で同じ SID を使う運用のため
+# 全国一意ではありません (関東 NHK総合 と 関西 NHK総合 はどちらも SID=1024)。
+#
+# このファイルでは可能な限り `network_id` (ONID) を併記して衝突を避けます:
+#   BS デジタル          : network_id = 4
+#   110度CS / スカパー!  : network_id = 7 (環境で 6 のことも)
+#   地上デジタル          : 0x7E80-0x7FE5 (放送系列+地域ごと、要 `bdav probe`)
+#
+# 地上波の number はリージョンによって異なります (関東 / 関西 / 中部 等)。
+# 既定では関東 (東京) のみ収録しているので、それ以外の地域は
+# ユーザー設定で上書きしてください。地上波の TS 自動補完を効かせるには
+# `service_id` (場合により `network_id` / `transport_stream_id`) も併記が必要。
+
+# ===== BS デジタル =====================================================
+# BS は ONID=4 で全国共通。SID = リモコン番号 と一致する慣例。
+[[channel]]
+number = 101
+name = "NHK BS"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 103
+name = "NHK BSP4K"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 141
+name = "BS日テレ"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 151
+name = "BS朝日"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 161
+name = "BS-TBS"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 171
+name = "BSテレ東"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 181
+name = "BSフジ"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 191
+name = "WOWOWプライム"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 192
+name = "WOWOWライブ"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 193
+name = "WOWOWシネマ"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 200
+name = "スターチャンネル"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 211
+name = "BS11"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 222
+name = "BS12"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 236
+name = "BS松竹東急"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 251
+name = "BSよしもと"
+network_id = 4
+category = "BS"
+
+[[channel]]
+number = 263
+name = "BSアニマックス"
+network_id = 4
+category = "BS"
+
+# ===== 110度CS / スカパー! ============================================
+# 110度CS は ONID=7 が一般的 (環境により 6 のこともあり)。
+# SID 単独でも CS 内では一意なので、ONID 不明でもマッチする。
+[[channel]]
+number = 333
+name = "AT-X"
+network_id = 7
+category = "CS"
+note = "アニメシアターX"
+
+# ===== 地上デジタル (関東) =============================================
+# 他地域の利用者はユーザー設定ファイルで上書きしてください。
+#
+# 注: 地上波は ARIB の service_id と表示番号 (リモコン番号) が一致しません。
+# bdav は SDT から service_id を読み取って局を判定するので、
+# `service_id` フィールドが必要 (地域・局ごとに異なる)。
+# 自分の環境の service_id を調べるには:
+#   PYTHONPATH=src python3 -c "from bdav.tsparse import probe_si_tables; \
+#     p = probe_si_tables('/rec/sample.m2ts'); \
+#     print(p.service_id, p.eit_service_name)"
+# 結果を見て下記の `service_id = ...` を埋めてください。
+# 値が未知のエントリは TS からの自動補完がスキップされるだけで実害はありません。
+
+[[channel]]
+number = 11
+name = "NHK総合・東京"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 21
+name = "NHKEテレ・東京"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 41
+name = "日テレ"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 51
+name = "テレビ朝日"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 61
+name = "TBS"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 71
+name = "テレビ東京"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 81
+name = "フジテレビ"
+category = "terrestrial"
+region = "kanto"
+
+[[channel]]
+number = 91
+name = "TOKYO MX"
+category = "terrestrial"
+region = "kanto"

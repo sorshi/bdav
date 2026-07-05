@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bdav"
+version = "0.1.0"
+description = "Author BD-RE Part3 (BDAV) trees from MPEG2-TS recordings on Linux (no wine)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Sorshi / DCC-JPL Japan", email = "sorshi@dcc-jpl.com" }]
+keywords = ["bdav", "bd-re", "blu-ray", "mpeg2-ts", "m2ts", "foltia"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.scripts]
+bdav = "bdav.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sorshi/bdav"
+Repository = "https://github.com/sorshi/bdav"
+Issues = "https://github.com/sorshi/bdav/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+bdav = ["data/*.toml"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["*.py[cod]", "__pycache__/*"]
